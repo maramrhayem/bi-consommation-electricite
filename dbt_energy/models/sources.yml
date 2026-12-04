@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ENERGY_DB
+    schema: RAW
+    tables:
+      - name: energy_consumption
+        identifier: ENERGY_CONSUMPTION

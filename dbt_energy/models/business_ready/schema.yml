@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fait_consommation
+    columns:
+      - name: consommation_id
+        tests: [unique, not_null]
+      - name: consommation_kwh
+        tests: [not_null]
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+  - name: dim_appareil
+    columns:
+      - name: appareil_id
+        tests: [unique, not_null]
+  - name: dim_foyer
+    columns:
+      - name: foyer_id
+        tests: [unique, not_null]
