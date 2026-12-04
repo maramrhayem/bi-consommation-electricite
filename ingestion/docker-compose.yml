@@ -91,6 +91,14 @@ services:
     volumes:
       - minio_data:/data
 
+  loader:
+    build: ./loader
+    container_name: loader
+    env_file: .env
+    depends_on:
+      - minio
+    profiles: ["manual"]
+
 volumes:
   pg_data:
   minio_data:
