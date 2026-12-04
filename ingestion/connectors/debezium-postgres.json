@@ -1,0 +1,17 @@
+{
+  "name": "postgres-energy-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres_source",
+    "database.port": "5432",
+    "database.user": "admin",
+    "database.password": "admin123",
+    "database.dbname": "energy_db",
+    "topic.prefix": "energy",
+    "table.include.list": "public.energy_readings",
+    "publication.autocreate.mode": "filtered",
+    "decimal.handling.mode": "double",
+    "snapshot.mode": "initial"
+  }
+}
