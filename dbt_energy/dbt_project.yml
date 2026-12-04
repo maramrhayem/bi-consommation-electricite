@@ -1,0 +1,24 @@
+name: 'dbt_energy'
+version: '1.0.0'
+
+profile: 'default'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_energy:
+    cleaned:
+      +schema: cleaned
+      +materialized: view
+    business_ready:
+      +schema: business_ready
+      +materialized: table
