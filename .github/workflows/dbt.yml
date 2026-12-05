@@ -5,7 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['dbt_energy/**']
+    paths: ['dbt_energy/**', 'ingestion/**', '.github/**']
   workflow_dispatch:
 
 jobs:
@@ -30,3 +30,24 @@ jobs:
         run: dbt debug
       - name: Construire et tester les modèles
         run: dbt build
+
+  ingestion:
+    name: Vérification ingestion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntaxe Python (loader + DAG Airflow)
+        run: python -m py_compile ingestion/loader/load_to_snowflake.py ingestion/airflow/dags/energy_pipeline.py
+      - name: JSON des connecteurs Kafka
+        run: |
+          for f in ingestion/connectors/*.json; do python -m json.tool "$f" > /dev/null; done
+      - name: Validation du docker-compose
+        working-directory: ingestion
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: Construction de l'image du loader
+        run: docker build -t energy-loader ingestion/loader
