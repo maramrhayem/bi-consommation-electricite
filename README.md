@@ -18,7 +18,7 @@ PostgreSQL → Debezium/Kafka → MinIO → Snowflake → dbt → Power BI
 
 ## Contenu du dépôt
 
-- `ingestion/` : PostgreSQL, Kafka, Debezium, MinIO (Zaineb)
+- `docker-compose.yml`, `connectors/`, `loader/` : ingestion PostgreSQL → Kafka → MinIO → Snowflake (Zaineb)
 - `dbt_energy/` : modèles et tests dbt (Maram)
 - `sql/` : scripts Snowflake
 - `powerbi/` : tableau de bord
