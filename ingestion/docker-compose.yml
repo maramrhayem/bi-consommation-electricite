@@ -99,6 +99,21 @@ services:
       - minio
     profiles: ["manual"]
 
+  airflow:
+    image: apache/airflow:2.10.5-python3.11
+    container_name: airflow
+    command: standalone
+    ports:
+      - "8081:8080"
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./loader:/opt/airflow/loader
+    depends_on:
+      - minio
+
 volumes:
   pg_data:
   minio_data:
