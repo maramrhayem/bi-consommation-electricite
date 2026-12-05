@@ -1,5 +1,7 @@
 # Analyse de la consommation d'électricité
 
+![CI/CD dbt](https://github.com/maramrhayem/bi-consommation-electricite/actions/workflows/dbt.yml/badge.svg)
+
 Projet BI – ISG Bizerte · **Maram Rhayem** et **Zaineb Znaidi**
 
 Analyse de 100 000 mesures de consommation électrique (dataset Kaggle *Smart Home Energy Consumption*) selon la température, la saison et le type d'appareil.
@@ -22,6 +24,13 @@ PostgreSQL → Debezium/Kafka → MinIO → Snowflake → dbt → Power BI
 - `dbt_energy/` : modèles et tests dbt (Maram)
 - `sql/` : scripts Snowflake
 - `powerbi/` : tableau de bord
+- `.github/` : CI/CD GitHub Actions
+
+## CI/CD (GitHub Actions)
+
+- À chaque Pull Request : dbt construit et teste les modèles dans un schéma de test (`DBT_CI`).
+- À chaque merge dans `main` : dbt met à jour les tables utilisées par Power BI (`DBT_MRHAYEM`).
+- Les identifiants Snowflake sont stockés dans les Secrets GitHub.
 
 ## Résultat principal
 
