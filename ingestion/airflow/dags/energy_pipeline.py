@@ -14,7 +14,7 @@ set -e
 # 1. Installer dbt dans un environnement separe (une seule fois)
 if [ ! -x {DBT_VENV}/bin/dbt ]; then
   python -m venv {DBT_VENV}
-  {DBT_VENV}/bin/pip install --quiet dbt-snowflake
+  {DBT_VENV}/bin/pip install --quiet --default-timeout=120 --retries 10 dbt-snowflake "dbt-core<1.13"
 fi
 
 # 2. Generer profiles.yml a partir des variables d'environnement (.env)
