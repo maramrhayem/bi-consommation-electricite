@@ -1,0 +1,32 @@
+name: CI/CD dbt
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['dbt_energy/**']
+  workflow_dispatch:
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      DBT_PROFILES_DIR: ${{ github.workspace }}/.github/dbt
+      DBT_SCHEMA: ${{ github.event_name == 'pull_request' && 'DBT_CI' || 'DBT_MRHAYEM' }}
+    defaults:
+      run:
+        working-directory: dbt_energy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer dbt
+        run: pip install dbt-snowflake
+      - name: Tester la connexion Snowflake
+        run: dbt debug
+      - name: Construire et tester les modèles
+        run: dbt build

@@ -1,0 +1,13 @@
+default:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: pjltzyw-gk68227
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      warehouse: ENERGY_WH
+      database: ENERGY_DB
+      schema: "{{ env_var('DBT_SCHEMA', 'DBT_CI') }}"
+      threads: 4
