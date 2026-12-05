@@ -108,11 +108,11 @@ services:
     env_file: .env
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DBT_SCHEMA: DBT_MRHAYEM
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./loader:/opt/airflow/loader
-    depends_on:
-      - minio
+      - ../dbt_energy:/opt/airflow/dbt_energy
 
 volumes:
   pg_data:
